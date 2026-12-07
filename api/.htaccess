@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /api/
+
+# Blokir akses langsung ke folder internal API.
+RewriteRule ^(modules|middleware|services)/ - [F,L]
+
+# Semua URL /api/... diteruskan ke index.php.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

@@ -1,0 +1,9 @@
+# Blokir eksekusi PHP di folder uploads
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+
+# Izinkan file gambar
+<FilesMatch "\.(jpg|jpeg|png|webp|gif)$">
+    Require all granted
+</FilesMatch>
