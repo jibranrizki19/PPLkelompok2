@@ -1,2 +1,0 @@
-# PPLkelompok2
-TugasPPLcode
