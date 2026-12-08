@@ -58,14 +58,20 @@
                         <a class="navbar-brand" href="{{ route($dashboardRoute) }}">BookSwapping</a>
                         <nav class="collapse navbar-collapse order-last order-lg-0" id="student-menu" aria-label="Navigasi mahasiswa">
                             <ul class="navbar-nav">
-                                <li class="nav-item active">
-                                    <a class="nav-link" aria-current="page" href="{{ route($dashboardRoute) }}">Beranda</a>
+                                <li class="nav-item @if (request()->routeIs($dashboardRoute)) active @endif">
+                                    <a class="nav-link" @if (request()->routeIs($dashboardRoute)) aria-current="page" @endif
+                                        href="{{ route($dashboardRoute) }}">Beranda</a>
                                 </li>
-                                @foreach (['Lemari Buku', 'Wishlist', 'Transaksi', 'Notifikasi'] as $label)
+                                @foreach (['Lemari Buku', 'Wishlist', 'Notifikasi'] as $label)
                                     <li class="nav-item">
                                         <span class="nav-link disabled" role="link" aria-disabled="true">{{ $label }}</span>
                                     </li>
                                 @endforeach
+                                <li class="nav-item">
+                                    <a class="nav-link @if (request()->routeIs('donations.index')) active @endif"
+                                        href="{{ route('donations.index') }}"
+                                        @if (request()->routeIs('donations.index')) aria-current="page" @endif>Transaksi</a>
+                                </li>
                             </ul>
                         </nav>
                     @endif
