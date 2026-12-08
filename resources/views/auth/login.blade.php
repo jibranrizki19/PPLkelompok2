@@ -12,6 +12,9 @@
             <div class="card card-md">
                 <div class="card-body">
                     <h1 class="h2 text-center mb-4">Masuk</h1>
+                    @if (session('status'))
+                        <div class="alert alert-success" role="status">{{ session('status') }}</div>
+                    @endif
                     <form method="post" action="{{ route('login.store') }}">
                         @csrf
                         <div class="mb-3">
@@ -36,6 +39,9 @@
                     </form>
                 </div>
             </div>
+            @if (Route::has('register'))
+                <p class="text-center text-secondary mt-3">Belum punya akun? <a href="{{ route('register') }}">Daftar</a></p>
+            @endif
         </div>
     </main>
 @endsection

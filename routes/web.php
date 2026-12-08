@@ -2,6 +2,7 @@
 
 use App\Enums\UserRole;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\RegisteredStudentController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -11,6 +12,12 @@ Route::get('/', fn (): RedirectResponse => redirect()->route('login'))->name('ho
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
+
+    if (app()->environment(['local', 'testing'])) {
+        Route::get('/register', [RegisteredStudentController::class, 'create'])->name('register');
+        Route::post('/register', [RegisteredStudentController::class, 'store'])
+            ->middleware('throttle:10,1')->name('register.store');
+    }
 });
 
 Route::middleware('auth')->group(function (): void {
