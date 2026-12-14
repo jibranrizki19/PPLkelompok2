@@ -86,7 +86,7 @@
                                 <div class="dropdown-item-text">{{ $roleLabel }}</div>
                                 <div class="dropdown-divider"></div>
                                 @if ($dashboardRoute === 'student.dashboard')
-                                    <span class="dropdown-item disabled" role="link" aria-disabled="true">Profil</span>
+                                    <a class="dropdown-item" href="{{ route('student.profile.edit') }}">Profil</a>
                                 @endif
                                 <form method="post" action="{{ route('logout') }}">
                                     @csrf
