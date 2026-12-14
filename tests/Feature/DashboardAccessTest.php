@@ -28,6 +28,10 @@ class DashboardAccessTest extends TestCase
         $this->actingAs($user)->get(route($allowed))
             ->assertOk()
             ->assertSee($heading)
+            ->assertSee('navbar-vertical', false)
+            ->assertSee('data-bs-theme="dark"', false)
+            ->assertSee($role === UserRole::Admin ? 'Verifikasi KTM' : 'Transaksi')
+            ->assertDontSee($role === UserRole::Admin ? 'Lemari Buku' : 'Verifikasi KTM')
             ->assertSee('Tes <Akun>')
             ->assertDontSee('Tes <Akun>', false);
 
