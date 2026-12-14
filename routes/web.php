@@ -3,6 +3,7 @@
 use App\Enums\UserRole;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredStudentController;
+use App\Http\Controllers\StudentProfileController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -56,6 +57,11 @@ Route::middleware('auth')->group(function (): void {
         'heading' => 'Ruang buku kampus',
         'roleLabel' => UserRole::Student->label(),
     ])->middleware('can:access-student-dashboard')->name('student.dashboard');
+
+    Route::middleware('can:access-student-dashboard')->group(function (): void {
+        Route::get('/student/profile', [StudentProfileController::class, 'edit'])->name('student.profile.edit');
+        Route::patch('/student/profile', [StudentProfileController::class, 'update'])->name('student.profile.update');
+    });
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
