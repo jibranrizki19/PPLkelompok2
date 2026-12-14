@@ -7,6 +7,7 @@ use App\Models\Book;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class DonationTest extends TestCase
@@ -58,6 +59,68 @@ class DonationTest extends TestCase
         $this->get(route('donations.index'))->assertRedirectToRoute('login');
         $admin = User::factory()->create(['role' => UserRole::Admin]);
         $this->actingAs($admin)->get(route('donations.index'))->assertForbidden();
+    }
+
+    public function test_another_student_can_request_a_book_after_the_owner_rejects_an_application(): void
+    {
+        $owner = User::factory()->create();
+        $first = User::factory()->create();
+        $second = User::factory()->create();
+        $book = $this->createBook($owner);
+
+        $this->actingAs($first)->post(route('donations.store', $book))
+            ->assertRedirectToRoute('donations.index');
+        $donation = Transaction::query()->sole();
+        $this->actingAs($owner)->patch(route('donations.update', $donation), ['decision' => 'reject'])
+            ->assertRedirectToRoute('donations.index');
+
+        $this->actingAs($second)->post(route('donations.store', $book))
+            ->assertRedirectToRoute('donations.index')->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('transactions', [
+            'book_id' => $book->id,
+            'pemohon_id' => $second->id,
+            'status' => 'menunggu',
+        ]);
+    }
+
+    #[DataProvider('ineligibleBooks')]
+    public function test_books_ineligible_for_donation_are_hidden_and_cannot_be_requested(array $attributes): void
+    {
+        $owner = User::factory()->create();
+        $student = User::factory()->create();
+        $book = $this->createBook($owner);
+        $book->forceFill($attributes)->save();
+
+        $this->actingAs($student)->get(route('donations.index'))->assertOk()->assertDontSee($book->judul);
+        $this->post(route('donations.store', $book))->assertSessionHasErrors('donation');
+        $this->assertDatabaseMissing('transactions', ['book_id' => $book->id]);
+    }
+
+    /** @return array<string, array{array<string, bool|string>}> */
+    public static function ineligibleBooks(): array
+    {
+        return [
+            'in progress' => [['status' => 'dalam_proses']],
+            'hidden' => [['disembunyikan' => true]],
+            'barter' => [['tipe_penawaran' => 'barter']],
+        ];
+    }
+
+    public function test_invalid_decision_leaves_the_donation_pending(): void
+    {
+        $owner = User::factory()->create();
+        $student = User::factory()->create();
+        $book = $this->createBook($owner);
+
+        $this->actingAs($student)->post(route('donations.store', $book))
+            ->assertRedirectToRoute('donations.index');
+        $donation = Transaction::query()->sole();
+        $this->actingAs($owner)->patch(route('donations.update', $donation), ['decision' => 'invalid'])
+            ->assertSessionHasErrors('decision');
+
+        $this->assertSame('menunggu', $donation->refresh()->status);
+        $this->assertSame('tersedia', $book->refresh()->status);
     }
 
     private function createBook(User $owner): Book
