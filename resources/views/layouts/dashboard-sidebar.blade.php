@@ -10,8 +10,8 @@
         <div class="collapse navbar-collapse" id="dashboard-menu">
             <ul class="navbar-nav pt-lg-3">
                 @if ($dashboardRoute === 'admin.dashboard')
-                    <li class="nav-item active">
-                        <a class="nav-link" aria-current="page" href="{{ route($dashboardRoute) }}">
+                    <li @class(['nav-item', 'active' => request()->routeIs($dashboardRoute)])>
+                        <a class="nav-link" href="{{ route($dashboardRoute) }}" @if (request()->routeIs($dashboardRoute)) aria-current="page" @endif>
                             <span class="nav-link-icon" aria-hidden="true">
                                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/>
@@ -21,8 +21,8 @@
                         </a>
                     </li>
                     @foreach ($adminModules as $id => $module)
-                        <li class="nav-item">
-                            <a class="nav-link" id="{{ $id }}" href="#{{ $id }}">
+                        <li @class(['nav-item', 'active' => isset($module['route']) && request()->routeIs($module['route'])])>
+                            <a class="nav-link" id="{{ $id }}" href="{{ isset($module['route']) ? route($module['route']) : '#'.$id }}">
                                 <span class="nav-link-icon" aria-hidden="true">
                                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="{{ $module['icon'] }}"/>

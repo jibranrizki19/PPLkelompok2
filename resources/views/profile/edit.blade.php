@@ -5,6 +5,15 @@
         <div class="alert alert-success" role="status">{{ session('status') }}</div>
     @endif
 
+    <div class="card col-lg-7 mb-3">
+        <div class="card-body d-flex justify-content-between align-items-center gap-2">
+            <div>
+                <h3 class="card-title mb-1">Verifikasi KTM</h3>
+                <span class="text-secondary">{{ $verification ? ucfirst($verification->status) : 'Belum mengajukan' }}</span>
+            </div>
+            <a class="btn btn-outline-primary" href="{{ route('student.verification.index') }}">Lihat verifikasi</a>
+        </div>
+    </div>
     <form class="card col-lg-7" method="post" action="{{ route('student.profile.update') }}">
         @csrf
         @method('PATCH')
