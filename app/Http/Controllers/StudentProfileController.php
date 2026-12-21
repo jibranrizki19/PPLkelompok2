@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\UserRole;
 use App\Http\Requests\UpdateStudentProfileRequest;
+use App\Models\KtmVerification;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,6 +17,7 @@ class StudentProfileController extends Controller
     {
         return view('profile.edit', [
             'student' => $request->user(),
+            'verification' => KtmVerification::query()->where('user_id', $request->user()->id)->first(),
             'dashboardRoute' => 'student.dashboard',
             'heading' => 'Edit Profil',
             'roleLabel' => UserRole::Student->label(),
