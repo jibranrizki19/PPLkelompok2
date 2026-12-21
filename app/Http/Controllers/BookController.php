@@ -128,7 +128,8 @@ class BookController extends Controller
         abort_unless($book->user_id === $studentId, 403);
         abort_if($book->disembunyikan, 404);
         abort_if($book->status !== 'tersedia' || Transaction::query()
-            ->where('book_id', $book->id)->whereIn('status', ['menunggu', 'disetujui'])->exists(),
+            ->where(fn ($query) => $query->where('book_id', $book->id)->orWhere('book_tukar_id', $book->id))
+            ->whereIn('status', ['menunggu', 'disetujui'])->exists(),
             409, 'Buku sedang memiliki pengajuan aktif.');
     }
 

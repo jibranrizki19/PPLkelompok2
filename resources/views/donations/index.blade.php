@@ -8,6 +8,11 @@
         <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
     @endif
 
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <a class="btn btn-primary" href="{{ route('donations.index') }}">Hibah</a>
+        <a class="btn btn-outline-primary" href="{{ route('barters.index') }}">Barter</a>
+    </div>
+
     <section class="card mb-3">
         <div class="card-header"><h2 class="card-title">Buku tersedia untuk hibah</h2></div>
         <div class="list-group list-group-flush">
