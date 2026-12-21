@@ -60,9 +60,9 @@
                             </a>
                         </li>
                     @endforeach
-                    <li @class(['nav-item', 'active' => request()->routeIs('donations.index')])>
+                    <li @class(['nav-item', 'active' => request()->routeIs('donations.index', 'barters.*')])>
                         <a class="nav-link" href="{{ route('donations.index') }}"
-                            @if (request()->routeIs('donations.index')) aria-current="page" @endif>
+                            @if (request()->routeIs('donations.index', 'barters.*')) aria-current="page" @endif>
                             <span class="nav-link-icon" aria-hidden="true">
                                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M4 8h15m-4-4 4 4-4 4 M20 16H5m4-4-4 4 4 4"/>

@@ -47,6 +47,10 @@
                                 <button class="btn btn-primary" type="submit">Ajukan hibah</button>
                             </form>
                         </div>
+                    @elseif ($catalog && $book->tipe_penawaran === 'barter')
+                        <div class="card-footer">
+                            <a class="btn btn-primary" href="{{ route('barters.create', $book) }}">Ajukan barter</a>
+                        </div>
                     @elseif (! $catalog && $book->status === 'tersedia')
                         <div class="card-footer d-flex gap-2">
                             <a class="btn btn-outline-primary" href="{{ route('books.edit', $book) }}">Edit</a>
