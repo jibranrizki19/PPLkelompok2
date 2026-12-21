@@ -45,11 +45,12 @@
                         </a>
                     </li>
                     @foreach ([
-                        'bookshelf' => ['Lemari Buku', 'M4 5h6v15H4z M14 5h6v15h-6z'],
-                        'wishlist' => ['Wishlist', 'M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z'],
-                    ] as $id => [$label, $icon])
-                        <li class="nav-item">
-                            <a class="nav-link" id="{{ $id }}" href="#{{ $id }}">
+                        'bookshelf' => ['Lemari Buku', 'M4 5h6v15H4z M14 5h6v15h-6z', 'books.index'],
+                        'catalog' => ['Katalog Buku', 'M4 5h16v14H4z M8 9h8m-8 4h8', 'books.catalog'],
+                        'wishlist' => ['Wishlist', 'M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z', null],
+                    ] as $id => [$label, $icon, $menuRoute])
+                        <li @class(['nav-item', 'active' => $menuRoute && (request()->routeIs($menuRoute) || ($id === 'bookshelf' && request()->routeIs('books.create', 'books.edit')))])>
+                            <a class="nav-link" id="{{ $id }}" href="{{ $menuRoute ? route($menuRoute) : '#'.$id }}">
                                 <span class="nav-link-icon" aria-hidden="true">
                                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="{{ $icon }}"/>

@@ -67,3 +67,5 @@ Route::middleware('auth')->group(function (): void {
 });
 
 require __DIR__.'/donations.php';
+
+require __DIR__.'/books.php';
